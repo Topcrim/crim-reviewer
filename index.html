@@ -1,0 +1,122 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CRIMINOLOGY REVIEWER - 6 SUBJECTS</title><style>body{font-family:sans-serif;background:#0f172a;color:#fff;margin:0;padding:12px}.c{background:#1e293b;padding:16px;border-radius:14px;margin:10px 0}input{width:100%;padding:14px;margin:8px 0;border:0;border-radius:10px;font-size:16px;box-sizing:border-box}button{width:100%;padding:13px;margin:6px 0;border:0;border-radius:10px;font-weight:700;font-size:15px;cursor:pointer}.o{background:#fff;color:#111}.o.s{background:#facc15}.o.g{background:#22c55e;color:#fff}.o.r{background:#ef4444;color:#fff}.t{background:#facc15;color:#111;padding:12px;border-radius:12px;text-align:center;font-weight:800}.ex{background:#fef9c3;color:#111;padding:10px;border-radius:10px;font-size:14px}.hide{display:none}.sub{background:#334155;color:#fff}.sub b{color:#facc15}</style></head><body>
+<div id="LOGIN"><div class="t">CRIMINOLOGY REVIEWER<br>6 SUBJECTS - LOGIN</div><div class="c"><b>Student Code:</b><input id="CODE" placeholder="Ex: CRIM001"><b>Password:</b><input id="PASS" type="password" placeholder="Password"><button onclick="LG()" style="background:#facc15">LOGIN</button><p id="ERR" style="color:#f87171"></p><p style="font-size:13px;color:#94a3b8">Demo:<br>CRIM001 / crim123<br>CRIM002 / crim123<br>CRIM003 / crim123</p></div></div>
+<div id="MENU" class="hide"><div class="t">WELCOME <span id="USER"></span><br>PILI KA NG SUBJECT <button onclick="LO()" style="width:auto;padding:6px 12px;background:#ef4444;color:#fff">LOGOUT</button></div>
+<div class="c sub"><b>1. CRIMINAL LAW</b><br><span id="c1"></span> Questions<br><button onclick="START('CRIMINAL LAW')" style="background:#facc15">START REVIEW</button></div>
+<div class="c sub"><b>2. LAW ENFORCEMENT ADMIN</b><br><span id="c2"></span> Questions<br><button onclick="START('LEA')" style="background:#facc15">START REVIEW</button></div>
+<div class="c sub"><b>3. CRIMINALISTICS</b><br><span id="c3"></span> Questions<br><button onclick="START('CRIMINALISTICS')" style="background:#facc15">START REVIEW</button></div>
+<div class="c sub"><b>4. CRIME DETECTION & INVESTIGATION</b><br><span id="c4"></span> Questions<br><button onclick="START('CDI')" style="background:#facc15">START REVIEW</button></div>
+<div class="c sub"><b>5. SOCIOLOGY & ETHICS</b><br><span id="c5"></span> Questions<br><button onclick="START('SOCIOLOGY')" style="background:#facc15">START REVIEW</button></div>
+<div class="c sub"><b>6. CORRECTIONAL ADMIN</b><br><span id="c6"></span> Questions<br><button onclick="START('CORRECTION')" style="background:#facc15">START REVIEW</button></div>
+</div>
+<div id="QUIZ" class="hide"><div class="t"><span id="SUBNAME"></span> - <span id="USER2"></span> <button onclick="BACK()" style="width:auto;padding:6px 12px;background:#64748b;color:#fff">BACK</button></div><div class="c"><p id="QT"></p><div id="OP"></div><p id="F"></p><p id="EX"></p><p id="SC"></p><button id="NX" onclick="NQ()" style="background:#facc15;display:none">Next</button></div></div>
+<script>
+var STUDENTS={"CRIM001":"crim123","CRIM002":"crim123","CRIM003":"crim123","CRIM004":"crim123","CRIM005":"crim123","CRIM006":"crim123","CRIM007":"crim123","CRIM008":"crim123","CRIM009":"crim123","CRIM010":"crim123"};
+var Q_CRIMINAL_LAW=[
+["Primary source of criminal law in PH?","Civil Code","Revised Penal Code","Labor Code","Family Code",1,"RPC Act No. 3815"],
+["No crime, no punishment without law?","Mala in se","Mala prohibita","Nullum crimen nulla poena sine lege","Double jeopardy",2,"No act punished unless defined by law."],
+["Felony under Art.3?","Act or omission punishable by law","Any immoral act","Any civil wrong","Company violation",0,"Art.3 RPC"],
+["Dolo means?","Negligence","Deliberate intent","Accident","Mistake",1,"Dolo = intentional"],
+["Culpa means?","Intent","Negligence / imprudence","Treachery","Conspiracy",1,"Culpa = negligence"],
+["Justifying: Self-defense requires?","Unlawful aggression, reasonable necessity, no provocation","Revenge","No weapon","Police only",0,"Art.11 RPC"],
+["Exempting: Insanity means?","Drunk","Complete deprivation of reason","Anger","Fear",1,"Art.12 - exempt"],
+["Mitigating: Voluntary surrender?","After arrest","Before arrest, to authorities","Escape","Hide",1,"Art.13"],
+["Aggravating: Treachery?","Sudden attack, no chance to defend","Fair fight","Self-defense","Accident",0,"Art.14 - treachery"],
+["Murder vs Homicide?","Murder has qualifying circumstance","Same","Murder is civil","Homicide is worse",0,"Murder = with treachery, etc."]
+];
+var Q_LEA=[
+["PNP was created by what law?","RA 6975","RA 8551","RA 7160","RA 9262",0,"RA 6975 - DILG Act 1990"],
+["Chief of PNP term?","2 years","4 years","6 years","1 year",1,"4 years"],
+["NAPOLCOM stands for?","National Police Commission","National Police Committee","National Public Commission","National Police Council",0,"NAPOLCOM"],
+["Patrol operation main purpose?","Prevent crime, maintain order","Collect tax","Traffic only","Arrest all",0,"Preventive patrol"],
+["Chain of command?","Chief PNP > Regional > Provincial > Station","Mayor > PNP","Captain > Mayor","Governor > PNP",0,"Hierarchical"],
+["Patrolman rank now called?","Patrolman","Police Corporal","Police Officer 1","Police Staff Sergeant",0,"Patrolman - lowest rank"],
+["What is beat patrol?","Foot patrol in assigned area","Car patrol","Air patrol","Sea patrol",0,"Beat = assigned area"],
+["Police visibility means?","Presence of police to deter crime","Hiding","No uniform","Station only",0,"Deterrence"],
+["Checkpoint must have?","Marked, uniformed, signage","Hidden","No ID","Civilian only",0,"Proper checkpoint"],
+["Community policing?","Police + community partnership","Police alone","Military only","Barangay only",0,"Partnership"],
+["What is blotter?","Official record of incidents","Personal diary","Court record","Logbook of cars",0,"Police blotter"],
+["Warrantless arrest allowed when?","In flagrante, hot pursuit, escaped prisoner","Anytime","When angry","When no warrant",0,"Rule 113"],
+["Miranda rights?","Right to remain silent, counsel","Right to run","Right to fight","Right to bribe",0,"Miranda"],
+["What is investigation?","Collection of facts to prove crime","Punishment","Trial","Sentencing",0,"Fact-finding"],
+["Patrol supervisor is?","Patrolman in charge of beat","Mayor","Judge","Fiscal",0,"Team leader"]
+];
+var Q_CRIMINALISTICS=[
+["Father of fingerprint?","Henry Faulds / Galton","Lombroso","Locard","Bertillon",0,"Galton"],
+["Locard's Exchange Principle?","Every contact leaves a trace","No trace","DNA only","Blood only",0,"Locard"],
+["What is dactyloscopy?","Study of fingerprints","Study of blood","Study of bullets","Study of DNA",0,"Fingerprints"],
+["Ballistics is study of?","Firearms & bullets","Fingerprints","Blood","Hair",0,"Ballistics"],
+["Forensic serology studies?","Blood & body fluids","Bullets","Fingerprints","Documents",0,"Serology"],
+["What is questioned document?","Document with disputed authenticity","New document","Printed book","ID only",0,"QD"],
+["Polygraph measures?","Heart, breathing, sweat, BP","Lies only","Voice only","Eye only",0,"Physiological"],
+["DNA stands for?","Deoxyribonucleic Acid","Dynamic Acid","Deoxy Acid","Digital Acid",0,"DNA"],
+["What is forensic odontology?","Teeth / dental ID","Bone only","Hair","Blood",0,"Dental"],
+["Rifling creates?","Striations on bullet","Fingerprint","Blood","No mark",0,"Unique marks"],
+["What is toxicology?","Study of poisons","Study of bullets","Study of hair","Study of fingerprints",0,"Poisons"],
+["Latent fingerprint means?","Invisible, needs powder","Visible","Bloody only","On paper only",0,"Latent = hidden"],
+["What is autopsy?","Post-mortem exam of body","X-ray","Blood test","Fingerprinting",0,"Autopsy"],
+["Caliber means?","Diameter of bullet / barrel","Length of gun","Weight","Color",0,"Caliber"],
+["What is forensic photography?","Documenting crime scene","Portrait only","Selfie","Wedding photo",0,"Crime scene photo"]
+];
+var Q_CDI=[
+["First responder must?","Preserve crime scene","Touch everything","Clean scene","Arrest all",0,"Preserve"],
+["Crime scene search: Spiral?","From center outward / outward inward","Line only","Random","No method",0,"Spiral"],
+["Chain of custody means?","Proper handling of evidence to court","Throw evidence","Keep at home","Give to media",0,"Custody"],
+["What is corpus delicti?","Body of crime / proof crime happened","Dead body only","Weapon","Suspect",0,"Corpus delicti"],
+["Interview vs Interrogation?","Interview = witness, Interrogation = suspect","Same","Interview = suspect","No difference",0,"Interview witness"],
+["What is modus operandi?","Method of committing crime","Motive","Weapon","Victim",0,"MO"],
+["Surveillance means?","Secret observation of suspect","Arrest","Trial","Search",0,"Observation"],
+["What is entrapment?","Catching criminal in act","Forcing innocent to commit crime","Illegal arrest","Bribery",0,"Entrapment legal"],
+["Instigation is?","Forcing innocent to commit crime","Legal trap","Surveillance","Patrol",0,"Instigation illegal"],
+["What is affidavit?","Sworn written statement","Verbal only","Police report","Court order",0,"Affidavit"],
+["Search warrant issued by?","Judge","Mayor","Police","Barangay",0,"Judge only"],
+["What is probable cause?","Reasonable ground to believe crime committed","Suspicion only","Gossip","Dream",0,"Probable cause"],
+["Crime scene sketch includes?","North, measurements, legend","Colors only","Names only","No scale",0,"Sketch"],
+["What is alibi?","Suspect was elsewhere","Confession","Weapon","Motive",0,"Alibi"],
+["Dying declaration?","Statement of dying person about cause of death","Gossip","Hearsay","Joke",0,"Exception"]
+];
+var Q_SOCIOLOGY=[
+["Father of Criminology?","Cesare Lombroso","Beccaria","Bentham","Durkheim",0,"Lombroso"],
+["Classical theory: Beccaria?","Free will, punishment must fit crime","Born criminal","Poverty causes crime","No free will",0,"Classical"],
+["Positivist theory says?","Crime caused by biological / social factors","Free will only","No cause","Punishment only",0,"Positivist"],
+["Anomie theory by?","Merton","Lombroso","Beccaria","Freud",0,"Merton - strain"],
+["What is victimology?","Study of victims","Study of criminals","Study of police","Study of courts",0,"Victimology"],
+["Ethics means?","Moral principles of right/wrong","Law only","Rules of court","Police manual",0,"Ethics"],
+["What is deviance?","Behavior violating norms","Normal behavior","Legal only","Police act",0,"Deviance"],
+["Social control theory?","Bonds prevent crime","Poverty causes crime","Born criminal","No control",0,"Hirschi"],
+["What is criminology?","Study of crime, criminal, victim, society","Study of law only","Study of police only","Study of prison only",0,"Criminology"],
+["Code of ethics for criminologists?","Professional conduct standards","No rules","Personal opinion","Political",0,"Code of ethics"],
+["What is white-collar crime?","Crime by professionals / business","Street crime","Violent crime","Drug crime",0,"Sutherland"],
+["Labeling theory?","Labeling person as criminal makes him criminal","No label","Born criminal","Poverty",0,"Labeling"],
+["What is recidivism?","Repeating crime after punishment","First crime","No crime","Victim",0,"Recidivist"],
+["What is deterrence?","Punishment discourages crime","Reward crime","No punishment","Forgive",0,"Deterrence"],
+["Social disorganization theory?","Broken community causes crime","Born criminal","Free will","No society",0,"Shaw & McKay"]
+];
+var Q_CORRECTION=[
+["BuCor stands for?","Bureau of Corrections","Bureau of Correctional","Bureau of Courts","Bureau of Crime",0,"BuCor"],
+["BJMP stands for?","Bureau of Jail Management & Penology","Bureau of Justice","Bureau of Jail","Bureau of Police",0,"BJMP"],
+["What is probation?","Suspended sentence, supervised in community","Jail","Death","Fine only",0,"Probation - PD 968"],
+["Parole means?","Early release with supervision","Escape","Pardon","No jail",0,"Parole"],
+["Pardon is granted by?","President","Judge","Mayor","Warden",0,"President"],
+["What is penology?","Study of punishment & corrections","Study of crime","Study of police","Study of law",0,"Penology"],
+["New Bilibid Prison location?","Muntinlupa","Quezon City","Cebu","Davao",0,"Muntinlupa"],
+["What is GCTA?","Reduction of sentence for good behavior","Escape","Bribe","No work",0,"GCTA"],
+["What is rehabilitation?","Reforming offender to return to society","Punishment only","Torture","Isolation only",0,"Rehabilitation"],
+["What is jail vs prison?","Jail = awaiting trial / short, Prison = convicted long","Same","Jail = long","Prison = short",0,"Jail vs Prison"],
+["Board of Pardons & Parole under?","DOJ","DILG","PNP","Court",0,"DOJ"],
+["What is indeterminate sentence?","Min-max sentence","Fixed only","No sentence","Death only",0,"Indeterminate"],
+["What is correctional officer?","Officer in charge of inmates","Police","Judge","Lawyer",0,"Corrections officer"],
+["What is halfway house?","Transition facility before full release","Hotel","Jail","Court",0,"Halfway house"],
+["What is restorative justice?","Repair harm, victim + offender + community","Punish only","No victim","Revenge",0,"Restorative"]
+];
+function LG(){var c=document.getElementById('CODE').value.trim().toUpperCase();var p=document.getElementById('PASS').value.trim();if(STUDENTS[c]&&STUDENTS[c]===p){document.getElementById('LOGIN').classList.add('hide');document.getElementById('MENU').classList.remove('hide');document.getElementById('USER').innerText=c;document.getElementById('USER2').innerText=c;UPD();}else{document.getElementById('ERR').innerText="Mali ang Code o Password!"}}
+function LO(){location.reload()}
+function UPD(){document.getElementById('c1').innerText=Q_CRIMINAL_LAW.length;document.getElementById('c2').innerText=Q_LEA.length;document.getElementById('c3').innerText=Q_CRIMINALISTICS.length;document.getElementById('c4').innerText=Q_CDI.length;document.getElementById('c5').innerText=Q_SOCIOLOGY.length;document.getElementById('c6').innerText=Q_CORRECTION.length}
+var CUR=[],qi=0,score=0,ans=false,sel=-1,cc=0,co=[],CURNAME="";
+function START(name){CURNAME=name;if(name==='CRIMINAL LAW')CUR=Q_CRIMINAL_LAW;if(name==='LEA')CUR=Q_LEA;if(name==='CRIMINALISTICS')CUR=Q_CRIMINALISTICS;if(name==='CDI')CUR=Q_CDI;if(name==='SOCIOLOGY')CUR=Q_SOCIOLOGY;if(name==='CORRECTION')CUR=Q_CORRECTION;CUR=SH(CUR.slice());qi=0;score=0;document.getElementById('MENU').classList.add('hide');document.getElementById('QUIZ').classList.remove('hide');document.getElementById('SUBNAME').innerText=name;SQ()}
+function BACK(){document.getElementById('QUIZ').classList.add('hide');document.getElementById('MENU').classList.remove('hide');UPD()}
+function SH(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function SQ(){ans=false;sel=-1;document.getElementById('EX').innerHTML="";var curQ=CUR[qi];window.CQ=curQ;var idx=[0,1,2,3];SH(idx);co=[];for(var i=0;i<4;i++)co.push(curQ[1+idx[i]]);cc=idx.indexOf(curQ[5]);document.getElementById('QT').innerText="Q"+(qi+1)+"/"+CUR.length+": "+curQ[0];document.getElementById('F').innerText="";document.getElementById('NX').style.display="none";document.getElementById('SC').innerText="Score: "+score+" / "+CUR.length;var h="";for(var i=0;i<4;i++)h+='<button class="o" id="o'+i+'" onclick="C('+i+')">'+co[i]+'</button>';document.getElementById('OP').innerHTML=h}
+function C(i){if(ans)return;if(sel===i){sel=-1;document.getElementById('o'+i).classList.remove('s');return}sel=i;var b=document.querySelectorAll('.o');for(var x=0;x<b.length;x++)b[x].classList.remove('s');document.getElementById('o'+i).classList.add('s');if(!document.getElementById('cb')){var nb=document.createElement('button');nb.id='cb';nb.innerText='CHECK ANSWER';nb.style.background='#22c55e';nb.onclick=CH;document.getElementById('OP').appendChild(nb)}}
+function CH(){if(sel===-1){alert("Pili ka muna!");return}ans=true;var b=document.querySelectorAll('.o');for(var i=0;i<b.length;i++){if(i===cc)b[i].classList.add('g');else if(i===sel)b[i].classList.add('r')}if(sel===cc){score++;document.getElementById('F').innerText="TAMA!"}else{document.getElementById('F').innerText="Mali. Tamang sagot: "+co[cc]}document.getElementById('EX').innerHTML='<div class="ex"><b>Explanation:</b> '+window.CQ[6]+'</div>';document.getElementById('SC').innerText="Score: "+score+" / "+CUR.length;document.getElementById('NX').style.display="block";var cb=document.getElementById('cb');if(cb)cb.remove();if(qi===CUR.length-1)document.getElementById('NX').innerText="Finish"}
+function NQ(){if(qi<CUR.length-1){qi++;SQ()}else{alert("Tapos! "+CURNAME+" Score: "+score+" / "+CUR.length);BACK()}}
+</script></body></html>
